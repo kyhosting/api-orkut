@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation - API KIKI OFFICIAL</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+
+<body class="dark-mode">
+  <div class="animated-bg"></div>
+  <div class="floating-particles" id="particles"></div>
+
+  <header class="docs-header">
+    <nav class="docs-nav">
+      <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Kembali ke Playground</a>
+      <button id="theme-toggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+    </nav>
+    <h1>API KIKI OFFICIAL</h1>
+    <p class="subtitle">Panduan Lengkap Penggunaan API, Endpoint & Contoh Request</p>
+  </header>
+
+  <main class="docs-container">
+    <aside class="docs-sidebar">
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-link active"><i class="fas fa-home"></i> Overview</a>
+        <a href="#authentication" class="nav-link"><i class="fas fa-key"></i> Authentication</a>
+        <a href="#endpoints" class="nav-link"><i class="fas fa-code"></i> Endpoints</a>
+        <a href="#request" class="nav-link"><i class="fas fa-paper-plane"></i> Cara Request</a>
+        <a href="#response" class="nav-link"><i class="fas fa-reply"></i> Format Response</a>
+        <a href="#error" class="nav-link"><i class="fas fa-exclamation-triangle"></i> Error Handling</a>
+        <a href="#examples" class="nav-link"><i class="fas fa-flask"></i> Contoh Kode</a>
+      </nav>
+    </aside>
+
+    <div class="docs-content">
+      <section id="overview" class="doc-section">
+        <div class="section-header">
+          <i class="fas fa-home"></i>
+          <h2>Overview</h2>
+        </div>
+        <div class="section-body">
+          <p>Selamat datang di dokumentasi <strong>API KIKI OFFICIAL</strong>! API ini menyediakan berbagai layanan termasuk:</p>
+          <ul class="feature-list">
+            <li><i class="fas fa-download"></i> <strong>Downloader:</strong> TikTok, Instagram, YouTube, Facebook, Twitter, dll</li>
+            <li><i class="fas fa-robot"></i> <strong>AI:</strong> ChatGPT, Gemini, Grok</li>
+            <li><i class="fas fa-image"></i> <strong>Image Creator:</strong> Remove BG, Remini, Upscale, ToGhibli</li>
+            <li><i class="fas fa-search"></i> <strong>Search:</strong> Google Image, Pinterest, YouTube Search</li>
+            <li><i class="fas fa-user"></i> <strong>Stalk:</strong> TikTok, GitHub, NPM, Free Fire</li>
+            <li><i class="fas fa-gamepad"></i> <strong>Game:</strong> Family 100</li>
+            <li><i class="fas fa-tools"></i> <strong>Tools:</strong> OCR, TTS, Screenshot Web, dll</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="authentication" class="doc-section">
+        <div class="section-header">
+          <i class="fas fa-key"></i>
+          <h2>Authentication</h2>
+        </div>
+        <div class="section-body">
+          <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i>
+            <div>
+              <strong>API Key Diperlukan</strong>
+              <p>Semua endpoint memerlukan API Key untuk autentikasi. API Key harus disertakan pada setiap request.</p>
+            </div>
+          </div>
+          
+          <h3>Cara Mendapatkan API Key</h3>
+          <div class="steps">
+            <div class="step">
+              <span class="step-number">1</span>
+              <div class="step-content">
+                <strong>Hubungi Developer</strong>
+                <p>Kontak via Telegram: <a href="https://t.me/Kikioffcl?text=Halo%20Kak%20Admin%2C%20saya%20ingin%20membeli%20API%20Key%20untuk%20API%20KIKI%20OFFICIAL.%20Mohon%20informasi%20harga%20dan%20cara%20pembayarannya.%20Terima%20kasih%20%F0%9F%99%8F" target="_blank">@Kikioffcl</a> atau WhatsApp: <a href="https://wa.me/6285136456745?text=Halo%20Kak%20Admin%2C%20saya%20ingin%20membeli%20API%20Key%20untuk%20API%20KIKI%20OFFICIAL.%20Mohon%20informasi%20harga%20dan%20cara%20pembayarannya.%20Terima%20kasih%20%F0%9F%99%8F" target="_blank">085136456745</a></p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-number">2</span>
+              <div class="step-content">
+                <strong>Lakukan Pembayaran</strong>
+                <p>Pilih paket yang sesuai kebutuhan Anda</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-number">3</span>
+              <div class="step-content">
+                <strong>Terima API Key</strong>
+                <p>API Key akan dikirimkan setelah pembayaran terverifikasi</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+              <strong>Perhatian!</strong>
+              <p>Jangan bagikan API Key Anda kepada orang lain. API Key bersifat personal dan penggunaan yang tidak wajar dapat mengakibatkan pemblokiran.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="endpoints" class="doc-section">
+        <div class="section-header">
+          <i class="fas fa-code"></i>
+          <h2>Daftar Endpoints</h2>
+        </div>
+        <div class="section-body">
+          <p>Berikut adalah daftar kategori endpoint yang tersedia:</p>
+          
+          <div class="endpoint-categories" id="endpoint-list">
+          </div>
+        </div>
+      </section>
+
+      <section id="request" class="doc-section">
+        <div class="section-header">
+          <i class="fas fa-paper-plane"></i>
+          <h2>Cara Melakukan Request</h2>
+        </div>
+        <div class="section-body">
+          <h3>Format Request</h3>
+          <p>Semua request menggunakan method <code>GET</code> dengan parameter yang dikirim melalui query string.</p>
+          
+          <div class="code-block">
+            <div class="code-header">
+              <span>Format URL Request</span>
+              <button class="copy-btn" data-copy="format"><i class="fas fa-copy"></i></button>
+            </div>
+            <pre><code>GET /kategori/endpoint?apikey=YOUR_API_KEY&parameter1=value1&parameter2=value2</code></pre>
+          </div>
+
+          <h3>Parameter Wajib</h3>
+          <table class="param-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Tipe</th>
+                <th>Deskripsi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>apikey</code></td>
+                <td>String</td>
+                <td>API Key Anda (wajib untuk semua endpoint)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Contoh Request</h3>
+          
+          <div class="code-block">
+            <div class="code-header">
+              <span>Download TikTok Video</span>
+              <button class="copy-btn" data-copy="tiktok"><i class="fas fa-copy"></i></button>
+            </div>
+            <pre><code>GET /download/tiktok?apikey=YOUR_API_KEY&url=https://vt.tiktok.com/xxxxx</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>AI Chat dengan Gemini</span>
+              <button class="copy-btn" data-copy="gemini"><i class="fas fa-copy"></i></button>
+            </div>
+            <pre><code>GET /ai/gemini?apikey=YOUR_API_KEY&q=Halo, apa kabar?</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>Search Google Image</span>
+              <button class="copy-btn" data-copy="gimage"><i class="fas fa-copy"></i></button>
+            </div>
+            <pre><code>GET /search/gimage?apikey=YOUR_API_KEY&q=kucing lucu</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>Stalk TikTok User</span>
+              <button class="copy-btn" data-copy="stalk"><i class="fas fa-copy"></i></button>
+            </div>
+            <pre><code>GET /stalk/tiktok?apikey=YOUR_API_KEY&username=tiktok</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="response" class="doc-section">
+        <div class="section-header">
+          <i class="fas fa-reply"></i>
+          <h2>Format Response</h2>
+        </div>
+        <div class="section-body">
+          <h3>Response Sukses</h3>
+          <p>Response berhasil akan mengembalikan JSON dengan struktur berikut:</p>
+          
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON Response (Sukses)</span>
+            </div>
+            <pre><code class="json">{
+  "creator": "KIKI",
+  "status": true,
+  "result": {
+    // Data hasil request
+  }
+}</code></pre>
+          </div>
+
+          <h3>Response Error</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON Response (Error)</span>
+            </div>
+            <pre><code class="json">{
+  "creator": "KIKI",
+  "status": false,
+  "error": "Pesan error"
+}</code></pre>
+          </div>
+
+          <h3>Tipe Response</h3>
+          <p>Beberapa endpoint mengembalikan tipe response berbeda:</p>
+          <ul class="response-types">
+            <li><code>application/json</code> - Data JSON (paling umum)</li>
+            <li><code>image/*</code> - File gambar (untuk image processing)</li>
+            <li><code>audio/*</code> - File audio (untuk TTS, download audio)</li>
+            <li><code>video/*</code> - File video (untuk download video)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="error" class="doc-section">
+        <div class="section-header">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h2>Error Handling</h2>
+        </div>
+        <div class="section-body">
+          <h3>Kode Error Umum</h3>
+          <table class="error-table">
+            <thead>
+              <tr>
+                <th>Error</th>
+                <th>Penyebab</th>
+                <th>Solusi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Missing apikey</code></td>
+                <td>Parameter apikey tidak disertakan</td>
+                <td>Tambahkan parameter apikey pada request</td>
+              </tr>
+              <tr>
+                <td><code>Apikey invalid</code></td>
+                <td>API Key tidak valid atau sudah expired</td>
+                <td>Periksa API Key atau hubungi developer</td>
+              </tr>
+              <tr>
+                <td><code>Missing parameter</code></td>
+                <td>Parameter wajib tidak disertakan</td>
+                <td>Tambahkan parameter yang diperlukan</td>
+              </tr>
+              <tr>
+                <td><code>Invalid URL</code></td>
+                <td>Format URL tidak valid</td>
+                <td>Pastikan URL dalam format yang benar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="examples" class="doc-section">
+        <div class="section-header">
+          <i class="fas fa-flask"></i>
+          <h2>Contoh Kode</h2>
+        </div>
+        <div class="section-body">
+          <div class="code-tabs">
+            <button class="code-tab active" data-lang="javascript">JavaScript</button>
+            <button class="code-tab" data-lang="python">Python</button>
+            <button class="code-tab" data-lang="php">PHP</button>
+            <button class="code-tab" data-lang="curl">cURL</button>
+          </div>
+
+          <div class="code-panel active" id="javascript">
+            <div class="code-block">
+              <div class="code-header">
+                <span>JavaScript (Node.js / Browser)</span>
+                <button class="copy-btn" data-copy="js"><i class="fas fa-copy"></i></button>
+              </div>
+              <pre><code class="language-javascript">// Menggunakan fetch API
+const apiKey = 'YOUR_API_KEY';
+const baseUrl = window.location.origin;
+
+async function downloadTiktok(url) {
+  const response = await fetch(
+    `${baseUrl}/download/tiktok?apikey=${apiKey}&url=${encodeURIComponent(url)}`
+  );
+  const data = await response.json();
+  
+  if (data.status) {
+    console.log('Berhasil:', data.result);
+  } else {
+    console.error('Error:', data.error);
+  }
+}
+
+// Contoh penggunaan
+downloadTiktok('https://vt.tiktok.com/xxxxx');</code></pre>
+            </div>
+          </div>
+
+          <div class="code-panel" id="python">
+            <div class="code-block">
+              <div class="code-header">
+                <span>Python (requests)</span>
+                <button class="copy-btn" data-copy="py"><i class="fas fa-copy"></i></button>
+              </div>
+              <pre><code class="language-python">import requests
+
+API_KEY = 'YOUR_API_KEY'
+BASE_URL = 'https://your-domain.com'
+
+def download_tiktok(url):
+    response = requests.get(
+        f'{BASE_URL}/download/tiktok',
+        params={
+            'apikey': API_KEY,
+            'url': url
+        }
+    )
+    data = response.json()
+    
+    if data.get('status'):
+        print('Berhasil:', data['result'])
+    else:
+        print('Error:', data.get('error'))
+
+# Contoh penggunaan
+download_tiktok('https://vt.tiktok.com/xxxxx')</code></pre>
+            </div>
+          </div>
+
+          <div class="code-panel" id="php">
+            <div class="code-block">
+              <div class="code-header">
+                <span>PHP (cURL)</span>
+                <button class="copy-btn" data-copy="php"><i class="fas fa-copy"></i></button>
+              </div>
+              <pre><code class="language-php">&lt;?php
+$apiKey = 'YOUR_API_KEY';
+$baseUrl = 'https://your-domain.com';
+
+function downloadTiktok($url) {
+    global $apiKey, $baseUrl;
+    
+    $endpoint = $baseUrl . '/download/tiktok?' . http_build_query([
+        'apikey' => $apiKey,
+        'url' => $url
+    ]);
+    
+    $ch = curl_init($endpoint);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $response = curl_exec($ch);
+    curl_close($ch);
+    
+    $data = json_decode($response, true);
+    
+    if ($data['status']) {
+        echo 'Berhasil: ' . print_r($data['result'], true);
+    } else {
+        echo 'Error: ' . $data['error'];
+    }
+}
+
+// Contoh penggunaan
+downloadTiktok('https://vt.tiktok.com/xxxxx');
+?&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="code-panel" id="curl">
+            <div class="code-block">
+              <div class="code-header">
+                <span>cURL</span>
+                <button class="copy-btn" data-copy="curl"><i class="fas fa-copy"></i></button>
+              </div>
+              <pre><code class="language-bash"># Download TikTok Video
+curl -X GET "https://your-domain.com/download/tiktok?apikey=YOUR_API_KEY&url=https://vt.tiktok.com/xxxxx"
+
+# AI Chat dengan Gemini
+curl -X GET "https://your-domain.com/ai/gemini?apikey=YOUR_API_KEY&q=Halo"
+
+# Search Google Image
+curl -X GET "https://your-domain.com/search/gimage?apikey=YOUR_API_KEY&q=kucing%20lucu"</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section support-section">
+        <div class="section-header">
+          <i class="fas fa-headset"></i>
+          <h2>Butuh Bantuan?</h2>
+        </div>
+        <div class="section-body">
+          <div class="support-cards">
+            <a href="https://t.me/Kikioffcl?text=Halo%20Kak%20Admin%2C%20saya%20ingin%20membeli%20API%20Key%20untuk%20API%20KIKI%20OFFICIAL.%20Mohon%20informasi%20harga%20dan%20cara%20pembayarannya.%20Terima%20kasih%20%F0%9F%99%8F" target="_blank" class="support-card">
+              <i class="fab fa-telegram"></i>
+              <span>Telegram</span>
+            </a>
+            <a href="https://wa.me/6285136456745?text=Halo%20Kak%20Admin%2C%20saya%20ingin%20membeli%20API%20Key%20untuk%20API%20KIKI%20OFFICIAL.%20Mohon%20informasi%20harga%20dan%20cara%20pembayarannya.%20Terima%20kasih%20%F0%9F%99%8F" target="_blank" class="support-card whatsapp">
+              <i class="fab fa-whatsapp"></i>
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://github.com/kyhosting" target="_blank" class="support-card">
+              <i class="fab fa-github"></i>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="docs-footer">
+    <p>&copy; 2024 API KIKI OFFICIAL. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const themeToggle = document.getElementById('theme-toggle');
+      const particles = document.getElementById('particles');
+      
+      function createParticles() {
+        if (!particles) return;
+        const colors = ['#00f3ff', '#bc13fe', '#ff00ff', '#00ff88'];
+        for (let i = 0; i < 20; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'particle';
+          particle.style.left = Math.random() * 100 + '%';
+          particle.style.animationDuration = (15 + Math.random() * 15) + 's';
+          particle.style.animationDelay = Math.random() * 10 + 's';
+          particle.style.width = (2 + Math.random() * 4) + 'px';
+          particle.style.height = particle.style.width;
+          particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+          particle.style.boxShadow = `0 0 ${10 + Math.random() * 10}px ${particle.style.background}`;
+          particles.appendChild(particle);
+        }
+      }
+      createParticles();
+
+      themeToggle.onclick = () => {
+        const isLight = document.body.classList.toggle('light-mode');
+        document.body.classList.toggle('dark-mode', !isLight);
+        themeToggle.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        localStorage.setItem('docs-theme', isLight ? 'light' : 'dark');
+      };
+
+      if (localStorage.getItem('docs-theme') === 'light') {
+        document.body.classList.add('light-mode');
+        document.body.classList.remove('dark-mode');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+      }
+
+      const codeTabs = document.querySelectorAll('.code-tab');
+      const codePanels = document.querySelectorAll('.code-panel');
+      codeTabs.forEach(tab => {
+        tab.onclick = () => {
+          codeTabs.forEach(t => t.classList.remove('active'));
+          codePanels.forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById(tab.dataset.lang).classList.add('active');
+        };
+      });
+
+      const copyBtns = document.querySelectorAll('.copy-btn');
+      copyBtns.forEach(btn => {
+        btn.onclick = async () => {
+          const codeBlock = btn.closest('.code-block').querySelector('code');
+          try {
+            await navigator.clipboard.writeText(codeBlock.textContent);
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i>', 2000);
+          } catch (err) {}
+        };
+      });
+
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.onclick = (e) => {
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        };
+      });
+
+      const sections = document.querySelectorAll('.doc-section');
+      sections.forEach((section, index) => {
+        section.style.animationDelay = `${index * 0.1}s`;
+      });
+
+      try {
+        const response = await fetch('/endpoints');
+        const endpoints = await response.json();
+        const container = document.getElementById('endpoint-list');
+        
+        Object.keys(endpoints).sort().forEach(category => {
+          const categoryDiv = document.createElement('div');
+          categoryDiv.className = 'endpoint-category';
+          categoryDiv.innerHTML = `
+            <h4><i class="fas fa-folder"></i> ${category}</h4>
+            <div class="endpoint-items">
+              ${endpoints[category].map(ep => `
+                <div class="endpoint-item">
+                  <span class="method-badge">GET</span>
+                  <span class="endpoint-path">${ep.path.split('?')[0]}</span>
+                  <span class="endpoint-desc">${ep.desc}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          container.appendChild(categoryDiv);
+        });
+      } catch (err) {}
+    });
+  </script>
+</body>
+</html>
